@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "release-msvc",
+      "displayName": "Cinema R48N1 Release (VS UI only - canonical deploy uses private tree)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/vs-release",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-skse",
+        "VCPKG_HOST_TRIPLET": "x64-windows-skse",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cmake",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+        "CINEMA_BUILD_SKSE_PLUGINS": "ON",
+        "CINEMA_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "host-tests",
+      "displayName": "Cinema R48N1 Host Contract Tests",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/vs-host-tests",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CINEMA_BUILD_SKSE_PLUGINS": "OFF",
+        "CINEMA_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release-msvc", "configurePreset": "release-msvc" },
+    { "name": "host-tests", "configurePreset": "host-tests" }
+  ],
+  "testPresets": [
+    { "name": "host-tests", "configurePreset": "host-tests", "output": { "outputOnFailure": true } }
+  ]
+}

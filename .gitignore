@@ -1,0 +1,46 @@
+# Build & IDE outputs
+build/
+_CanonicalBuild/
+.vs/
+.codex/
+__pycache__/
+*.obj
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.dll
+*.exe
+*.asi
+*.rsp
+
+# Audit, backups, staging & temp scripts
+_Audit/
+_DirectBackups/
+_PatchBackups/
+_ReferenceAudit/
+_RuntimeStaging*/
+_SelectionBaselines/
+_Stage*/
+_Staging*/
+_Video*/
+_tmp_*
+*.rollback
+*.bak
+*.b64
+*.zip
+
+# Logs, receipts & generated manifests
+*.log
+*_RESULT.json
+*_PROOF.json
+*_PROOF.txt
+*_LIVE_DEPLOY_RESULT.txt
+HF5C_RUNTIME_GATE.txt
+DEPLOY_RESULT.txt
+M1_SOURCE_MANIFEST*.sha256*
+_BUILD_M1_*_SCRATCH.cmd
+
+# Excluded Bethesda marker assets & external injector binaries
+BTS_Marker_*.nif
+*AnimationInjector*.dll

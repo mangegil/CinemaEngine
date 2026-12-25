@@ -1,0 +1,114 @@
+add_executable(CinemaF0ContractTests
+    F0ContractTests.cpp
+)
+target_compile_features(CinemaF0ContractTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaF0ContractTests PRIVATE CinemaAPIHeaders CinemaCore BTSCore)
+add_test(NAME Cinema.F0.Contracts COMMAND CinemaF0ContractTests)
+
+add_executable(CinemaF1ACoreTests
+    core/ProviderInboxTests.cpp
+    core/EventLedgerTests.cpp
+)
+target_compile_features(CinemaF1ACoreTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaF1ACoreTests PRIVATE CinemaCore)
+add_test(NAME Cinema.F1A.Core COMMAND CinemaF1ACoreTests)
+
+add_executable(CinemaF1BLifecycleTests
+    core/RuntimeCoordinatorTests.cpp
+    host/HostCoordinatorTests.cpp
+)
+target_compile_features(CinemaF1BLifecycleTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaF1BLifecycleTests PRIVATE CinemaCore)
+add_test(NAME Cinema.F1B.Lifecycle COMMAND CinemaF1BLifecycleTests)
+
+add_executable(CinemaF1CCleanupTests
+    core/CleanupContractTests.cpp
+)
+target_compile_features(CinemaF1CCleanupTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaF1CCleanupTests PRIVATE CinemaCore)
+add_test(NAME Cinema.F1C.Cleanup COMMAND CinemaF1CCleanupTests)
+
+add_executable(CinemaF2EventAdapterTests
+    events/EventAdapterTests.cpp
+)
+target_compile_features(CinemaF2EventAdapterTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaF2EventAdapterTests PRIVATE CinemaCore)
+add_test(NAME Cinema.F2.EventsContext COMMAND CinemaF2EventAdapterTests)
+
+add_executable(CinemaM1CameraControlTests
+    m1/M1CameraControlTests.cpp
+)
+target_compile_features(CinemaM1CameraControlTests PRIVATE cxx_std_23)
+target_include_directories(CinemaM1CameraControlTests PRIVATE ${CMAKE_SOURCE_DIR}/ocinema/src)
+target_link_libraries(CinemaM1CameraControlTests PRIVATE CinemaCore)
+add_test(NAME Cinema.M1.CameraControl COMMAND CinemaM1CameraControlTests)
+
+add_executable(CinemaPosePoleTransactionTests m1/PosePoleTransactionTests.cpp)
+target_compile_features(CinemaPosePoleTransactionTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaPosePoleTransactionTests PRIVATE CinemaCore)
+add_test(NAME Cinema.M1.PosePoleTransaction COMMAND CinemaPosePoleTransactionTests)
+
+add_executable(CinemaGeneralWorldEditorTransactionTests m1/GeneralWorldEditorTransactionTests.cpp)
+target_compile_features(CinemaGeneralWorldEditorTransactionTests PRIVATE cxx_std_23)
+target_include_directories(CinemaGeneralWorldEditorTransactionTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.GeneralWorldEditorTransaction COMMAND CinemaGeneralWorldEditorTransactionTests)
+
+add_executable(CinemaActorPlacementAuthorityTests m1/ActorPlacementAuthorityTests.cpp)
+target_compile_features(CinemaActorPlacementAuthorityTests PRIVATE cxx_std_23)
+target_include_directories(CinemaActorPlacementAuthorityTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.ActorPlacementAuthority COMMAND CinemaActorPlacementAuthorityTests)
+
+add_executable(CinemaDialogueAuthorityTests m1/DialogueAuthorityTests.cpp)
+target_compile_features(CinemaDialogueAuthorityTests PRIVATE cxx_std_23)
+target_include_directories(CinemaDialogueAuthorityTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.DialogueAuthority COMMAND CinemaDialogueAuthorityTests)
+
+add_executable(CinemaSilentDialogueTests m1/SilentDialogueTests.cpp)
+target_compile_features(CinemaSilentDialogueTests PRIVATE cxx_std_23)
+target_include_directories(CinemaSilentDialogueTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.SilentDialogue COMMAND CinemaSilentDialogueTests)
+
+add_executable(CinemaEquipmentInventoryTests m1/EquipmentInventoryTests.cpp)
+target_compile_features(CinemaEquipmentInventoryTests PRIVATE cxx_std_23)
+target_include_directories(CinemaEquipmentInventoryTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.EquipmentInventory COMMAND CinemaEquipmentInventoryTests)
+
+add_executable(CinemaPlayerVoiceCompatibilityTests m1/PlayerVoiceCompatibilityTests.cpp)
+target_compile_features(CinemaPlayerVoiceCompatibilityTests PRIVATE cxx_std_23)
+target_include_directories(CinemaPlayerVoiceCompatibilityTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.PlayerVoiceCompatibility COMMAND CinemaPlayerVoiceCompatibilityTests)
+
+add_executable(CinemaBodyMorphTests m1/BodyMorphTests.cpp)
+target_compile_features(CinemaBodyMorphTests PRIVATE cxx_std_23)
+target_link_libraries(CinemaBodyMorphTests PRIVATE CinemaCore)
+add_test(NAME Cinema.M1.BodyMorph COMMAND CinemaBodyMorphTests)
+
+add_executable(CinemaWorldMarkerPlacementTests m1/WorldMarkerPlacementTests.cpp)
+target_compile_features(CinemaWorldMarkerPlacementTests PRIVATE cxx_std_23)
+target_include_directories(CinemaWorldMarkerPlacementTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.WorldMarkerPlacement COMMAND CinemaWorldMarkerPlacementTests)
+
+add_executable(CinemaActorBehaviorTests m1/ActorBehaviorTests.cpp)
+target_compile_features(CinemaActorBehaviorTests PRIVATE cxx_std_23)
+target_include_directories(CinemaActorBehaviorTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.ActorBehavior COMMAND CinemaActorBehaviorTests)
+
+add_executable(CinemaCombatAIGateTests m1/CombatAIGateTests.cpp)
+target_compile_features(CinemaCombatAIGateTests PRIVATE cxx_std_23)
+target_include_directories(CinemaCombatAIGateTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.CombatAIGate COMMAND CinemaCombatAIGateTests)
+
+add_executable(CinemaActorMovementTests m1/ActorMovementTests.cpp)
+target_compile_features(CinemaActorMovementTests PRIVATE cxx_std_23)
+target_include_directories(CinemaActorMovementTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.ActorMovement COMMAND CinemaActorMovementTests)
+
+add_executable(CinemaActorInteractionTests m1/ActorInteractionTests.cpp)
+target_compile_features(CinemaActorInteractionTests PRIVATE cxx_std_23)
+target_include_directories(CinemaActorInteractionTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.ActorInteraction COMMAND CinemaActorInteractionTests)
+
+add_executable(CinemaActorInteractionRecoveryTests m1/ActorInteractionRecoveryTests.cpp)
+target_compile_features(CinemaActorInteractionRecoveryTests PRIVATE cxx_std_23)
+target_include_directories(CinemaActorInteractionRecoveryTests PRIVATE ${CMAKE_SOURCE_DIR}/cinema/src)
+add_test(NAME Cinema.M1.ActorInteractionRecovery COMMAND CinemaActorInteractionRecoveryTests)

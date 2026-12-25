@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CinemaSettings",
+  "title": "Cinema Settings Shell",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "type": { "type": "string" },
+    "default": {}
+  },
+  "required": ["id", "type"]
+}

@@ -1,0 +1,19 @@
+#pragma once
+
+#include <cstdint>
+#include <string_view>
+
+namespace CinemaBTSBuild
+{
+    inline constexpr std::string_view kProductVersion = "@PROJECT_VERSION@";
+    inline constexpr std::uint32_t kApiAbi = @CINEMA_API_ABI@u;
+    inline constexpr std::string_view kSkyrimRuntime = "@CINEMA_TARGET_RUNTIME@";
+    inline constexpr std::string_view kSkseRuntime = "@CINEMA_TARGET_SKSE@";
+    inline constexpr std::string_view kSourceRevision = "@CINEMA_SOURCE_REVISION@";
+    inline constexpr std::string_view kBuildId = "@CINEMA_BUILD_ID@";
+    inline constexpr std::string_view kSourceFingerprint = "@CINEMA_SOURCE_FINGERPRINT@";
+    inline constexpr std::string_view kBlueprint = "B3-2026-08-21";
+    inline constexpr std::string_view kLegacyEvidence = "STABILIZATION_S1_6_OSTIM_EXIT_DRONE_WHEEL_HARDENING";
+    inline constexpr std::string_view kCommonLib = "CommonLibSSE-NG-3.7.0";
+    inline constexpr std::string_view kVcpkgBaseline = "fc3f61366102c1f0d4547c06d03c523bb18c13a7";
+}

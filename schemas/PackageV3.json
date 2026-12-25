@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CinemaPresetPackageV3",
+  "title": "CinemaPresetPackage v3",
+  "type": "object",
+  "required": ["schema", "version", "package", "bindings"],
+  "properties": {
+    "schema": { "const": "CinemaPresetPackage" },
+    "version": { "const": 3 },
+    "package": { "type": "object" },
+    "bindings": { "type": "array" }
+  },
+  "additionalProperties": true
+}
